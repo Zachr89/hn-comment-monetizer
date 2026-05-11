@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HN Comment Monetizer - Pricing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .pricing-container {
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .header {
+      text-align: center;
+      color: white;
+      margin-bottom: 48px;
+    }
+
+    .header h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .header p {
+      font-size: 20px;
+      opacity: 0.9;
+    }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .pricing-card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .pricing-card.featured {
+      border: 3px solid #ff6600;
+      position: relative;
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ff6600;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .plan-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .plan-price {
+      font-size: 48px;
+      font-weight: 700;
+      color: #ff6600;
+      margin-bottom: 4px;
+    }
+
+    .plan-price span {
+      font-size: 20px;
+      color: #666;
+      font-weight: 400;
+    }
+
+    .plan-description {
+      color: #666;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .features-list {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .features-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f0f0;
+      color: #333;
+    }
+
+    .features-list li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      margin-right: 12px;
+    }
+
+    .cta-button {
+      width: 100%;
+      padding: 16px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .cta-button:hover {
+      background: #ff7722;
+    }
+
+    .cta-button.secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+
+    .cta-button.secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 32px;
+      border-radius: 12px;
+      margin-top: 48px;
+      color: white;
+      text-align: center;
+    }
+
+    .testimonial p {
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+
+    .testimonial cite {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="pricing-container">
+    <div class="header">
+      <h1>💰 Turn Comments Into Cash</h1>
+      <p>Start monetizing your insights today</p>
+    </div>
+
+    <div class="pricing-cards">
+      <div class="pricing-card">
+        <div class="plan-name">Free</div>
+        <div class="plan-price">$0<span>/month</span></div>
+        <p class="plan-description">Perfect for trying out the system</p>
+        <ul class="features-list">
+          <li>5 comment exports per month</li>
+          <li>Basic analytics</li>
+          <li>HN + Reddit detection</li>
+          <li>Manual export only</li>
+        </ul>
+        <button class="cta-button secondary" onclick="window.close()">
+          Continue with Free
+        </button>
+      </div>
+
+      <div class="pricing-card featured">
+        <div class="featured-badge">MOST POPULAR</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">$12<span>/month</span></div>
+        <p class="plan-description">For serious content creators</p>
+        <ul class="features-list">
+          <li>Unlimited exports</li>
+          <li>AI monetization suggestions</li>
+          <li>Revenue analytics dashboard</li>
+          <li>Auto-export to your blog</li>
+          <li>Comment→Product pivot alerts</li>
+          <li>Weekly performance reports</li>
+        </ul>
+        <button class="cta-button" onclick="handleCheckout()">
+          Upgrade to Premium
+        </button>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <p>"I turned my HN comments into a $2k/month newsletter. This tool made it effortless."</p>
+      <cite>— Early adopter (launching soon!)</cite>
+    </div>
+  </div>
+
+  <script src="pricing.js"></script>
+</body>
+</html>
